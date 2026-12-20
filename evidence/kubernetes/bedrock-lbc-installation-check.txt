@@ -1,0 +1,9 @@
+AWS Load Balancer Controller Installation Check
+Cluster: project-bedrock-cluster
+Date: Sun 20 Dec 2026 07:06:47 GMT
+
+Deployment check:
+No matching deployments found
+
+Pod check:
+No matching pods found

@@ -1,0 +1,32 @@
+# Terraform working directories
+**/.terraform/
+terraform/.terraform-emulator/
+
+# Terraform state and backups
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform plans and crash logs
+*.tfplan
+crash.log
+crash.*.log
+
+# Local emulator backend configuration
+terraform/emulator_override.tf
+terraform/emulator.tfstate*
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials
+emulator_credentials
+
+# macOS files
+.DS_Store
+
+# Local Terraform emulator configuration and backups
+terraform/emulator_override.tf*
