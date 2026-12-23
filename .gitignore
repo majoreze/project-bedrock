@@ -32,5 +32,3 @@ emulator_credentials
 terraform/emulator_override.tf*
 
 # Private assessment submission files
-grading.json
-submission.json
