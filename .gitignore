@@ -30,3 +30,7 @@ emulator_credentials
 
 # Local Terraform emulator configuration and backups
 terraform/emulator_override.tf*
+
+# Private assessment submission files
+grading.json
+submission.json

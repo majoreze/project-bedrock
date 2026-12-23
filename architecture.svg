@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#172033}
+    .title{font-size:30px;font-weight:bold}.subtitle{font-size:17px;fill:#475569}
+    .heading{font-size:19px;font-weight:bold}.label{font-size:16px;font-weight:bold}
+    .small{font-size:13px}.tiny{font-size:12px}
+    .aws{fill:#f8fafc;stroke:#64748b;stroke-width:2}
+    .vpc{fill:#f1f5f9;stroke:#334155;stroke-width:3}
+    .public{fill:#fff7ed;stroke:#ea580c;stroke-width:2}
+    .private{fill:#eff6ff;stroke:#2563eb;stroke-width:2}
+    .service{fill:#fff;stroke:#64748b;stroke-width:1.7}
+    .compute{fill:#dbeafe;stroke:#2563eb;stroke-width:1.5}
+    .managed{fill:#fef3c7;stroke:#d97706;stroke-width:1.5}
+    .flow{fill:none;stroke:#334155;stroke-width:2.3;marker-end:url(#arrow)}
+    .deploy{fill:none;stroke:#7c3aed;stroke-width:2.3;stroke-dasharray:8 6;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="1800" height="1250" fill="#ffffff"/>
+<text x="55" y="55" class="title">Project Bedrock — AWS Architecture</text>
+<text x="55" y="85" class="subtitle">Online Boutique on Amazon EKS | us-east-1 | Two Availability Zones</text>
+
+<!-- External actors and regional services -->
+<rect x="55" y="125" width="300" height="125" rx="14" class="service"/>
+<text x="205" y="158" text-anchor="middle" class="heading">Users</text>
+<text x="205" y="188" text-anchor="middle" class="small">Web browser / HTTP</text>
+<text x="205" y="214" text-anchor="middle" class="small">Access Online Boutique</text>
+
+<rect x="55" y="315" width="300" height="150" rx="14" class="service"/>
+<text x="205" y="348" text-anchor="middle" class="heading">GitHub Actions</text>
+<text x="205" y="378" text-anchor="middle" class="small">Build 11 microservice images</text>
+<text x="205" y="402" text-anchor="middle" class="small">Push images to Amazon ECR</text>
+<text x="205" y="430" text-anchor="middle" class="small">Deploy using Helm / kubectl</text>
+
+<rect x="430" y="125" width="300" height="125" rx="14" class="managed"/>
+<text x="580" y="158" text-anchor="middle" class="heading">Amazon ECR</text>
+<text x="580" y="187" text-anchor="middle" class="small">11 Online Boutique repositories</text>
+<text x="580" y="212" text-anchor="middle" class="small">Image scanning + lifecycle policy</text>
+
+<rect x="790" y="125" width="300" height="125" rx="14" class="managed"/>
+<text x="940" y="158" text-anchor="middle" class="heading">AWS Secrets Manager</text>
+<text x="940" y="187" text-anchor="middle" class="small">project-bedrock/cart-redis</text>
+<text x="940" y="212" text-anchor="middle" class="small">Redis connection secret for Cart service</text>
+
+<rect x="1150" y="125" width="300" height="125" rx="14" class="managed"/>
+<text x="1300" y="158" text-anchor="middle" class="heading">Amazon CloudWatch</text>
+<text x="1300" y="187" text-anchor="middle" class="small">EKS control-plane logs</text>
+<text x="1300" y="212" text-anchor="middle" class="small">API, audit, authenticator</text>
+
+<!-- AWS IAM -->
+<rect x="55" y="520" width="300" height="145" rx="14" class="managed"/>
+<text x="205" y="553" text-anchor="middle" class="heading">AWS IAM / OIDC</text>
+<text x="205" y="583" text-anchor="middle" class="small">GitHub OIDC provider</text>
+<text x="205" y="608" text-anchor="middle" class="small">bedrock-github-actions role</text>
+<text x="205" y="635" text-anchor="middle" class="small">EKS cluster-admin access</text>
+
+<!-- VPC -->
+<rect x="400" y="300" width="1340" height="875" rx="22" class="vpc"/>
+<text x="430" y="340" class="heading">AWS VPC — project-bedrock-vpc | 10.0.0.0/16</text>
+<text x="430" y="366" class="small">Internet Gateway attached to VPC | Public and private routing</text>
+
+<!-- EKS managed control plane -->
+<rect x="760" y="390" width="600" height="110" rx="14" class="managed"/>
+<text x="1060" y="425" text-anchor="middle" class="heading">Amazon EKS managed control plane</text>
+<text x="1060" y="454" text-anchor="middle" class="small">project-bedrock-cluster | Kubernetes 1.37.3</text>
+<text x="1060" y="478" text-anchor="middle" class="small">Public + private API endpoints | Control-plane logs</text>
+
+<!-- AZ columns -->
+<rect x="430" y="535" width="620" height="600" rx="16" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="1080" y="535" width="620" height="600" rx="16" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="740" y="565" text-anchor="middle" class="heading">Availability Zone us-east-1a</text>
+<text x="1390" y="565" text-anchor="middle" class="heading">Availability Zone us-east-1b</text>
+
+<!-- Public subnets -->
+<rect x="450" y="585" width="580" height="145" rx="12" class="public"/>
+<text x="470" y="612" class="label">Public subnet A — 10.0.1.0/24</text>
+<rect x="480" y="630" width="220" height="75" rx="9" class="service"/>
+<text x="590" y="660" text-anchor="middle" class="label">Internet Gateway</text>
+<text x="590" y="684" text-anchor="middle" class="tiny">Public route: 0.0.0.0/0</text>
+<rect x="735" y="630" width="255" height="75" rx="9" class="managed"/>
+<text x="862" y="660" text-anchor="middle" class="label">NAT Gateway</text>
+<text x="862" y="684" text-anchor="middle" class="tiny">Single NAT in public subnet A</text>
+
+<rect x="1100" y="585" width="580" height="145" rx="12" class="public"/>
+<text x="1120" y="612" class="label">Public subnet B — 10.0.2.0/24</text>
+<rect x="1140" y="630" width="490" height="75" rx="9" class="managed"/>
+<text x="1385" y="660" text-anchor="middle" class="label">Internet-facing Application Load Balancer</text>
+<text x="1385" y="684" text-anchor="middle" class="tiny">Provisioned by AWS Load Balancer Controller</text>
+
+<!-- Private subnet A -->
+<rect x="450" y="755" width="580" height="355" rx="12" class="private"/>
+<text x="470" y="782" class="label">Private subnet A — 10.0.11.0/24</text>
+<rect x="475" y="805" width="530" height="225" rx="12" class="compute"/>
+<text x="740" y="834" text-anchor="middle" class="label">EKS managed node group — bedrock-nodes</text>
+<text x="740" y="858" text-anchor="middle" class="tiny">EC2 worker nodes | Amazon Linux 2023 | t3.medium</text>
+<rect x="495" y="880" width="235" height="125" rx="9" class="service"/>
+<text x="612" y="908" text-anchor="middle" class="label">Online Boutique pods</text>
+<text x="612" y="934" text-anchor="middle" class="tiny">Frontend + microservices</text>
+<text x="612" y="956" text-anchor="middle" class="tiny">Cart / checkout / payment</text>
+<text x="612" y="978" text-anchor="middle" class="tiny">Other application services</text>
+<rect x="750" y="880" width="235" height="125" rx="9" class="service"/>
+<text x="867" y="908" text-anchor="middle" class="label">Monitoring</text>
+<text x="867" y="934" text-anchor="middle" class="tiny">kube-prometheus-stack</text>
+<text x="867" y="956" text-anchor="middle" class="tiny">Grafana enabled</text>
+<text x="867" y="978" text-anchor="middle" class="tiny">Prometheus stack</text>
+
+<!-- Private subnet B -->
+<rect x="1100" y="755" width="580" height="355" rx="12" class="private"/>
+<text x="1120" y="782" class="label">Private subnet B — 10.0.12.0/24</text>
+<rect x="1125" y="805" width="530" height="225" rx="12" class="compute"/>
+<text x="1390" y="834" text-anchor="middle" class="label">EKS managed node group — bedrock-nodes</text>
+<text x="1390" y="858" text-anchor="middle" class="tiny">Worker nodes spread across both private subnets</text>
+<rect x="1150" y="880" width="480" height="125" rx="9" class="service"/>
+<text x="1390" y="910" text-anchor="middle" class="label">Online Boutique microservice workloads</text>
+<text x="1390" y="940" text-anchor="middle" class="tiny">11 services distributed across worker nodes</text>
+<text x="1390" y="970" text-anchor="middle" class="tiny">Frontend exposed through ALB Ingress</text>
+
+<!-- Redis managed in private subnet group -->
+<rect x="790" y="1050" width="600" height="65" rx="10" class="managed"/>
+<text x="1090" y="1077" text-anchor="middle" class="label">Amazon ElastiCache Redis — bedrock-cart-redis</text>
+<text x="1090" y="1099" text-anchor="middle" class="tiny">cache.t4g.micro | Private subnet group | TCP 6379</text>
+
+<!-- Flows -->
+<path d="M355 185 L430 185" class="flow"/>
+<path d="M355 205 L390 205 L390 657 L480 657" class="flow"/>
+<path d="M700 667 L735 667" class="flow"/>
+<path d="M355 390 L400 390 L400 185 L430 185" class="deploy"/>
+<path d="M205 465 L205 520" class="deploy"/>
+<path d="M355 590 L390 590 L390 445 L760 445" class="deploy"/>
+<path d="M730 185 L790 185" class="flow"/>
+<path d="M1090 185 L1150 185" class="flow"/>
+<path d="M1060 500 L1060 535" class="flow"/>
+<path d="M1385 730 L1385 755" class="flow"/>
+<path d="M1385 755 L1005 755 L1005 925" class="flow"/>
+<path d="M1060 500 L1060 1048" class="flow"/>
+
+<path d="M612 1005 L612 1038 L790 1080" class="flow"/><text x="675" y="1060" class="tiny">TCP 6379</text>
+<path d="M862 705 L862 750 L862 805" class="flow"/>
+<path d="M580 250 L580 275 L740 275 L740 300" class="deploy"/>
+
+<!-- Legend -->
+<rect x="55" y="730" width="300" height="220" rx="14" class="service"/>
+<text x="80" y="765" class="heading">Legend</text>
+<line x1="80" y1="800" x2="145" y2="800" class="flow"/>
+<text x="160" y="805" class="small">Traffic / service flow</text>
+<line x1="80" y1="835" x2="145" y2="835" class="deploy"/>
+<text x="160" y="840" class="small">Deployment / identity flow</text>
+<rect x="80" y="860" width="45" height="22" rx="4" class="public"/>
+<text x="140" y="877" class="small">Public subnet</text>
+<rect x="80" y="895" width="45" height="22" rx="4" class="private"/>
+<text x="140" y="912" class="small">Private subnet</text>
+<text x="80" y="935" class="tiny">Conceptual architecture; not to scale.</text>
+
+<text x="55" y="1215" class="small">Project Bedrock | Terraform-managed infrastructure | Architecture derived from project configuration</text>
+</svg>
